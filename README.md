@@ -1,5 +1,7 @@
 # The MCP tool-surface clock
 
+[![verify](https://github.com/StillOSdev/mcp-surface-clock-dataset/actions/workflows/verify.yml/badge.svg)](https://github.com/StillOSdev/mcp-surface-clock-dataset/actions/workflows/verify.yml)
+
 A dated record of what public Model Context Protocol servers told models they
 could do, and when that changed.
 
