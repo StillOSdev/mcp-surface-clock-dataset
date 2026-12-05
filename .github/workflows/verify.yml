@@ -1,0 +1,63 @@
+name: verify
+
+# The dataset's whole claim is that its published figures come from its bytes.
+# CI recomputes all of them on a clean runner, on three Node majors, weekly as
+# well as on push - because a reference record is only worth something if it
+# still verifies long after the day it was taken.
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '23 12 * * 1'
+  workflow_dispatch:
+
+jobs:
+  recompute:
+    name: recompute every published figure
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: No dependencies may be required
+        run: |
+          test ! -f package.json || {
+            echo "::error::a package.json appeared - this verifier is standard-library only."
+            exit 1
+          }
+
+      - name: Verify
+        run: node verify.cjs
+
+      - name: A tampered artifact must be rejected
+        run: |
+          gunzip -c artifacts/*.jsonl.gz > /tmp/t.jsonl
+          printf '\n' >> /tmp/t.jsonl
+          set +e
+          node verify.cjs /tmp/t.jsonl > /tmp/out.txt 2>&1
+          code=$?
+          set -e
+          tail -20 /tmp/out.txt
+          if [ "$code" -eq 0 ]; then
+            echo "::error::verifier accepted a modified artifact - the digest check is not binding."
+            exit 1
+          fi
+          echo "rejected as expected, exit $code"
+
+      - name: An empty artifact must be NO_INPUT, never zero events
+        run: |
+          : > /tmp/empty.jsonl
+          set +e
+          node verify.cjs /tmp/empty.jsonl > /tmp/e.txt 2>&1
+          code=$?
+          set -e
+          cat /tmp/e.txt
+          grep -q NO_INPUT /tmp/e.txt || { echo "::error::no NO_INPUT on an empty artifact."; exit 1; }
+          [ "$code" -ne 0 ] || { echo "::error::empty artifact exited 0."; exit 1; }

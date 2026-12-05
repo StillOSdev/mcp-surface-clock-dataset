@@ -1,0 +1,26 @@
+{
+  "dataset": "mcp-tool-surface-clock",
+  "window": {
+    "first_event": "2026-09-21T07:40:03.325Z",
+    "last_event": "2026-12-04T19:40:10.381Z",
+    "days_with_events": 65
+  },
+  "rows": 128847,
+  "distinct_server_urls": 5604,
+  "distinct_hosts": 3595,
+  "silent_changes": 121190,
+  "events_by_type": {
+    "DESCRIPTION_CHANGED": 104922,
+    "PARAMS_CHANGED": 9743,
+    "SURFACE_CHANGED": 14182
+  },
+  "self_hosted_rows_excluded": 0,
+  "artifact": {
+    "file": "artifacts/surface-events-2026-09-21_2026-12-04.jsonl.gz",
+    "bytes_gz": 13319079,
+    "sha256_gz": "73f9f3f40b45264c189270bad67ef7a219b3213e6fdc28cf23e8af01e88085b2",
+    "bytes_jsonl": 82514389,
+    "sha256_jsonl": "230a2ba7cad782ae66dd55d3fbb1155c892a2adf8d9962603ea4d15e7a5b93ea"
+  },
+  "daily_csv_sha256": "255ede265afd082591aec13fa4e93aa9370d5c3d1c511919aee3c53dd5b518c9"
+}

@@ -1,0 +1,10 @@
+The datasets in artifacts/ and daily.csv are licensed under the Creative
+Commons Attribution 4.0 International Licence (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution: Marcus Still, MCP tool-surface clock,
+https://github.com/StillOSdev/mcp-surface-clock-dataset
+
+The code in this repository (verify.cjs) is licensed under the MIT Licence;
+see LICENSE.
