@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this record, please cite it."
+authors:
+  - family-names: Still
+    given-names: Marcus
+    affiliation: Still OS Digital Holdings LLC
+    email: info@stillosdigitalholdings.com
+title: "MCP Surface Clock: a continuous record of the live tool surface of public MCP servers"
+type: dataset
+license: MIT
+repository-code: https://github.com/StillOSdev/mcp-surface-clock-dataset
+keywords:
+  - "Model Context Protocol"
+  - "MCP"
+  - "AI agents"
+  - "tool surface"
+  - "software supply chain"
+  - "provenance"
+date-released: 2026-12-05
+version: 1.0.0
