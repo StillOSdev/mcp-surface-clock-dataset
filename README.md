@@ -1,3 +1,5 @@
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/StillOSdev/mcp-surface-clock-dataset/badge)](https://securityscorecards.dev/viewer/?uri=github.com/StillOSdev/mcp-surface-clock-dataset)
+
 # The MCP tool-surface clock
 
 [![verify](https://github.com/StillOSdev/mcp-surface-clock-dataset/actions/workflows/verify.yml/badge.svg)](https://github.com/StillOSdev/mcp-surface-clock-dataset/actions/workflows/verify.yml)
